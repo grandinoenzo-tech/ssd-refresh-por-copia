@@ -19,7 +19,7 @@ A causa: **dados gravados há mais de 5–10 semanas eram lidos a 7–40 MB/s**,
 3. **Vigia** (`scripts/rotina_ssd.ps1 -Modo Vigia`, instalada por `scripts/instalar_rotina.ps1`):
    - trabalha só com o PC ocioso;
    - mede uma amostra por dia e renova só se ≥ 5% dos arquivos antigos lerem abaixo de 300 MB/s;
-   - faz rajadas de 1,5 GB com 13 min de descanso;
+   - faz rajadas de até 1,5 GB ou 4 000 arquivos, com até 13 min de descanso entre elas;
    - para sozinha diante de reset do controlador.
 
 ## Resultados (03/11 a 04/12/2026, versão 1.0)
@@ -72,6 +72,7 @@ Acompanhe pelo `rotina_status.txt` na pasta do repositório. Passo a passo e sig
 
 ## Versões
 
+- **1.1** (09/12/2026): descanso cheio depois de rajadas com muitos arquivos ou demoradas, rajadas de no máximo 4 000 arquivos e limpeza do *backup* de arquivos ocultos.
 - **1.0** (04/12/2026): a versão usada no estudo de caso.
 
 Detalhes em [CHANGELOG.md](CHANGELOG.md).

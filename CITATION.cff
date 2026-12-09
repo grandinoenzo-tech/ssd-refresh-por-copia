@@ -4,8 +4,8 @@ title: "ssd-refresh-por-copia: renovação de dados por cópia, no espaço do us
 type: software
 authors:
   - name: "Autores do projeto ssd-refresh-por-copia"
-version: "1.0.0"
-date-released: "2026-12-04"
+version: "1.1.0"
+date-released: "2026-12-09"
 license: MIT
 keywords:
   - SSD

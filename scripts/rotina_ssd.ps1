@@ -26,7 +26,7 @@ param(
   [double]$OrcamentoGB = 20,
   [double]$JanelaHoras = 5,
   [double]$RajadaGB = 1.5,
-  [int]$RajadaArquivos = 12000,
+  [int]$RajadaArquivos = 4000,
   [double]$MaxArquivoGB = 4,
   [double]$MargemLivreGB = 30,
   [int]$DescansoSeg = 780,
@@ -203,8 +203,9 @@ function FechaBak($p, $b, $wtTicks) {
     }
     if ($conferirFluxos) {
       # o ReplaceFile copiou os fluxos alternativos para o arquivo novo com cache; antes de apagar o .bak (a unica
-      # copia garantida deles), confere que sao iguais e manda grava-los de vez
-      foreach ($nome in @(Get-Item -LiteralPath $b -Stream * -ErrorAction Stop | Where-Object { $_.Stream -ne ':$DATA' } | ForEach-Object Stream)) {
+      # copia garantida deles), confere que sao iguais e manda grava-los de vez. -Force: o .bak de um arquivo
+      # oculto tambem e oculto, e sem -Force o Get-Item nao o acha (o .bak ficava esperando para sempre)
+      foreach ($nome in @(Get-Item -LiteralPath $b -Stream * -Force -ErrorAction Stop | Where-Object { $_.Stream -ne ':$DATA' } | ForEach-Object Stream)) {
         if ((HashFluxo ($b + ':' + $nome)) -ne (HashFluxo ($p + ':' + $nome) -Grava)) { Pendencia "fluxo $nome de $p difere do de $b (queda de energia logo depois da troca?); o .bak foi mantido"; return 'problema' }
       }
     }
@@ -441,9 +442,15 @@ function MontaLote($fila, [ref]$i) {
   }
   return , $lote.ToArray()
 }
-# descanso proporcional ao que a rajada gravou: 13 min para uma rajada cheia (1,5 GB), no minimo 1 min.
+# descanso proporcional ao que a rajada gravou: 13 min para uma rajada cheia (1,5 GB), no minimo 1 min, nenhum ate 0,1 GB.
 # Mantem o mesmo ritmo medio de gravacao que o SSD aguenta, sem esperar 13 min depois de rajadas pequenas.
-function DescansoPara([double]$gravGB) { return [int][Math]::Max(60, [Math]::Min($DescansoSeg, $DescansoSeg * $gravGB / $RajadaGB)) }
+# Rajada com muitos arquivos (2 000 ou mais trocados) ou demorada (5 min ou mais) ganha o descanso cheio, mesmo
+# gravando pouco: milhares de arquivos pequenos cansam o controlador mais do que o volume indica. 0 = sem descanso.
+function DescansoPara([double]$gravGB, [int]$arquivos, [double]$minutos) {
+  if ($arquivos -ge 2000 -or $minutos -ge 5) { return [int]$DescansoSeg }
+  if ($gravGB -le 0.1) { return 0 }
+  return [int][Math]::Max(60, [Math]::Min($DescansoSeg, $DescansoSeg * $gravGB / $RajadaGB))
+}
 function EspacoLivreGB { try { return (New-Object IO.DriveInfo('C')).AvailableFreeSpace / 1GB } catch { return 0 } }
 
 if ($Modo -eq 'Vigia') {
@@ -484,9 +491,9 @@ if ($Modo -ne 'Vigia') {
       if (-not $Simular -and (Resets $iniRaj) -gt 0) { Parada "reset do SSD durante a rajada $n"; $resultado = 'parado: reset do SSD'; break }
       if ($r.erro) { Parada $r.motivo; $resultado = $r.motivo; break }
       if ($r.parado) { $resultado = "parado pela protecao do script: " + $r.motivo; break }
-      # so descansa se a rajada gravou algo; se o descanso nao cabe na janela, encerra (nada de rajadas coladas)
-      if (-not $Simular -and $r.gravGB -gt 0.1 -and $i -lt $fila.Count -and ($gravGB * 1GB) -lt $orc) {
-        $desc = DescansoPara $r.gravGB
+      # so descansa se a rajada gravou algo ou cansou o SSD; se o descanso nao cabe na janela, encerra (nada de rajadas coladas)
+      $desc = $(if ($Simular) { 0 } else { DescansoPara $r.gravGB $r.ok ((Get-Date) - $iniRaj).TotalMinutes })
+      if ($desc -gt 0 -and $i -lt $fila.Count -and ($gravGB * 1GB) -lt $orc) {
         if ((Get-Date).AddSeconds($desc) -ge $prazo) { $resultado = "janela de $JanelaHoras h encerrada"; break }
         Start-Sleep -Seconds $desc
         LimpaInterrompido   # finaliza as trocas da rajada anterior (apaga os .bak) antes da proxima
@@ -657,7 +664,7 @@ while ($true) {
     }
     else {
       if ($r.ok -gt 0) { $sv.paradosSeguidos = 0 }
-      if (-not $Simular -and $r.gravGB -gt 0.1) { $sv.pausaAte = (Get-Date).AddSeconds((DescansoPara $r.gravGB)) }
+      if (-not $Simular) { $desc = DescansoPara $r.gravGB $r.ok ((Get-Date) - $iniRaj).TotalMinutes; if ($desc -gt 0) { $sv.pausaAte = (Get-Date).AddSeconds($desc) } }
     }
     SalvaEstado
   } catch {

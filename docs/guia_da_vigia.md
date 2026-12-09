@@ -6,7 +6,8 @@ Alguns SSDs passam a ler muito devagar o dado gravado há algumas semanas, porqu
 
 - **Quando trabalha:** só com o PC sem uso de teclado e mouse há 20 minutos, sem jogo, vídeo ou tela cheia, e com o disco calmo.
 - **Quando renova:** uma vez por dia mede uma amostra e só renova se achar arquivos lentos.
-- **Ritmo:** pedaços de até 1,5 GB, com 13 minutos de descanso entre eles, sem limite por dia, o que dá uns 7 GB por hora. Ajuste `-RajadaGB` e `-DescansoSeg` ao que o seu drive aguenta.
+- **Ritmo:** pedaços de até 1,5 GB ou 4 000 arquivos, sem limite por dia, o que dá uns 7 GB por hora. Depois de cada pedaço ela descansa até 13 minutos: o descanso é cheio depois de pedaços grandes, com muitos arquivos ou demorados, e menor depois de pedaços pequenos e rápidos. Ajuste `-RajadaGB`, `-RajadaArquivos` e `-DescansoSeg` ao que o seu drive aguenta.
+
 - **Se você voltar a usar o PC:** ela para em segundos e continua depois.
 - **Segurança:** confere cada arquivo antes e depois de trocar. Se algo der errado (erro de conferência, reset do SSD, troca que falhou), ela **para** e espera você olhar.
 
@@ -72,7 +73,4 @@ Confira os casos listados. Nada foi apagado.
 - Arquivos maiores que 4 GB não são renovados sozinhos; ficam listados em `rotina_arquivos_grandes.txt`.
 - Arquivos com *hardlink* (por exemplo, bibliotecas Python compartilhadas pelo `uv` entre ambientes), protegidos (`WindowsApps`) ou em uso são pulados.
 - A amostra diária também mede esses arquivos que a vigia não consegue trocar. Se forem muitos, a porcentagem de lentos fica alta mesmo depois de ela renovar tudo o que pode.
-- Limitações conhecidas desta versão:
-  - o *backup* (`.~refresh.bak`) de um arquivo oculto não é apagado no ciclo seguinte;
-  - o descanso depois de rajadas com milhares de arquivos pequenos é mais curto do que deveria.
 - Isso **contorna** o defeito, não conserta. A troca do SSD continua sendo a solução definitiva.
