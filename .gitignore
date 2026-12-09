@@ -1,0 +1,14 @@
+# arquivos de controle que a vigia cria na pasta do repositorio ao rodar
+rotina_*.txt
+rotina_*.txt.*
+rotina_vigia.pid
+rotina_rajada_*.txt
+historico_renovacao.tsv
+saude_ssd.csv
+regravacao_*.txt
+*.~refresh.tmp
+*.~refresh.bak
+
+# Python
+__pycache__/
+*.pyc

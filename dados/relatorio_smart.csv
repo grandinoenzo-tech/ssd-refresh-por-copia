@@ -1,0 +1,7 @@
+# Fonte: relatorio (03/11, 04/11, 09/11, 19/11) e leitura de 04/12/2026 (ler_smart_nvme.ps1). Numero de serie omitido.
+data;tb_gravados;tb_lidos;desgaste_pct;spare_pct;erros_de_midia;entradas_log_erro;unsafe_shutdowns;horas_ligado;temperatura_c
+2026-11-03;20.08;32.04;1;100;0;0;14;3483;52
+2026-11-04;20.25;;1;100;0;0;14;;57
+2026-11-09;20.74;;1;100;0;0;14;3616;53
+2026-11-19;22.71;;1;100;0;0;;;
+2026-12-04;25.16;35.57;1;100;0;0;17;4168;59

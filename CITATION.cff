@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Se usar este trabalho, cite-o assim."
+title: "ssd-refresh-por-copia: renovação de dados por cópia, no espaço do usuário, para um SSD NVMe sem DRAM com perda de retenção"
+type: software
+authors:
+  - name: "Autores do projeto ssd-refresh-por-copia"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: MIT
+keywords:
+  - SSD
+  - NAND flash
+  - data retention
+  - read-retry
+  - data refresh
+  - storage reliability
+  - Windows
+  - PowerShell
+abstract: >-
+  Diagnóstico e contorno, no espaço do usuário, de um SSD NVMe de consumo sem DRAM que lê
+  devagar os dados antigos (perda de retenção sem refresh pelo firmware). Ferramenta de troca
+  segura de arquivos por cópia conferida (SHA-256, ReplaceFile) e uma rotina que renova os dados
+  com o computador ocioso, guiada por medição. Inclui os dados de campo de cerca de quatro semanas de uso.

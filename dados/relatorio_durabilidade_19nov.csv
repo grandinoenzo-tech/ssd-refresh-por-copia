@@ -1,0 +1,6 @@
+# Fonte: relatorio, secao 21 (19/11/2026), disco calmo.
+grupo;dias_desde_gravacao;leitura_mb_s_min;leitura_mb_s_max;p99_4k_ms;observacao
+renovados em 11-12/11;7-8;1976;2855;0.13-0.22;3 de 9 entre 164 e 812 MB/s com p99 normal
+nao renovados, gravados em set-out/2026;40-70;7;29;3.2-3.6;assinatura de read-retry
+mesmo arquivo (biblioteca .dll de 22/09): original x copia renovada;;15;3262;;original 15 MB/s, copia 2309-3262 MB/s
+pasta do sistema (Windows) de marco (nao renovado);~250;750;1680;;lido com frequencia, hipotese: realocado pelo controlador

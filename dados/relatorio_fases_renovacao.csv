@@ -1,0 +1,8 @@
+# Fonte: relatorio, secoes 18-20. Renovacao manual antes da vigia. Fase 1 = regravacao no mesmo lugar (descartada).
+fase;metodo;alcance;arquivos;gb;inicio;fim;pausas;abortos;resets
+1;regravacao no mesmo lugar;pastas de dados;12334;24;2026-11-11;2026-11-11;varias;varios;ver eventos
+2;copia + ReplaceFile;pastas de dados;12592;26;2026-11-11;2026-11-12;0;0;0
+3;copia + ReplaceFile;AppData e pasta de configuracao;11950;22.4;2026-11-12;2026-11-12;0;0;0
+3b;copia + ReplaceFile;resto do perfil >=64 KB;7161;4.1;2026-11-12;2026-11-12;6;0;0
+3c;copia + ReplaceFile;perfil 4 a 64 KB;114549;1.9;2026-11-12;2026-11-12;0;0;0
+4;copia + ReplaceFile (administrador);Program Files x2 e ProgramData;8900;20;2026-11-12;2026-11-12;0;0;0

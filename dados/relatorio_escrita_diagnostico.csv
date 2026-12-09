@@ -1,0 +1,8 @@
+# Fonte: relatorio, secoes 5, 10, 12 e 15 (03-04/11/2026). Testes de escrita feitos ANTES da regra de nao testar escrita.
+momento;espaco_livre_pct;teste;resultado
+2026-11-03 manha;17;escrita sequencial 6 GB write-through;media 16 MB/s / pior bloco de 64 MB 24 540 ms / 96 blocos > 1 s
+2026-11-03 tarde;32;escrita sequencial 6 GB write-through;media 237 MB/s / pior bloco 2 295 ms / 5 blocos > 1 s
+2026-11-03 tarde;51;escrita 10 GB normal;media 409 MB/s / cache SLC ~6,5 GB / pos-cache 200-370 MB/s
+2026-11-03 tarde;51;6 GB write-through 1 min apos 10 GB;33 MB/s / blocos de 1,9 a 3,9 s
+2026-11-04 manha;51;escrita 10 GB normal (outro slot M.2);media 106 MB/s / pior bloco 7,8 s
+2026-11-04 manha;51;1 GB write-through;bloco preso 1 074 982 ms (17,9 min) e I/O device error / 32 resets stornvme 129 seguidos

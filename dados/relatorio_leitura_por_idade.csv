@@ -1,0 +1,8 @@
+# Fonte: relatorio de diagnostico, secao 17 (09-10/11/2026). Leitura sem cache de 181 arquivos grandes (56,7 GB), agrupados pelo mes em que o dado foi gravado.
+mes_gravacao;media_mb_s_min;media_mb_s_max;pior_arquivo_mb_s;pior_bloco_8MB_ms
+2026-03;290;290;26;1038
+2026-04;313;313;45;504
+2026-05;69;69;36;786
+2026-06 a 2026-09;1200;1640;55;789
+2026-10 a 2026-11;1800;2700;53;852
+gravado na hora;3400;4200;;3

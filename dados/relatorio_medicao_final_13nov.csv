@@ -1,0 +1,6 @@
+# Fonte: relatorio, secao 20 (13/11/2026), disco calmo (0,1 MB/s de gravacao), 34 arquivos sorteados.
+area;arquivos;horas_desde_troca;leitura_mb_s_min;leitura_mb_s_max;p99_4k_ms_min;p99_4k_ms_max
+pastas de dados;10;36;2247;2829;0.12;0.17
+AppData e resto do perfil;10;24;2498;2820;0.14;0.24
+Program Files e ProgramData;14;15;2338;3241;0.12;0.18
+antes (dados de mar-mai, nao renovados);;;22;300;3.2;3.2
