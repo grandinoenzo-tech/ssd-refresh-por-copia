@@ -2,7 +2,7 @@
 
 ## 1.1 (09/12/2026)
 
-Duas correções na vigia (`scripts/rotina_ssd.ps1`), vindas do uso real. Quem já usa a 1.0 deve repetir a instalação (passo 1 do [guia](docs/guia_da_vigia.md)) para a vigia carregar a versão nova.
+Correções na vigia (`scripts/rotina_ssd.ps1`) para dois problemas vistos no uso real. Quem já usa a 1.0 deve repetir a instalação (passo 1 do [guia](docs/guia_da_vigia.md)) para a vigia carregar a versão nova.
 
 - **Descanso depois de rajadas de arquivos pequenos.** Na 1.0 o descanso era proporcional só aos GB gravados: 13 min para 1,5 GB, nenhum abaixo de 0,1 GB. Uma rajada com milhares de arquivos pequenos grava pouco, mas cansa o controlador. No estudo de caso, uma rajada de 12 000 arquivos (1,1 GB, 28 min a 1 MB/s) ganhou só 9,5 min de descanso e foi seguida de um reset. Agora a rajada com 2 000 arquivos trocados ou mais, ou que durou 5 min ou mais, ganha o descanso cheio (`-DescansoSeg`).
 - **Rajadas menores.** `-RajadaArquivos` passou de 12 000 para 4 000.
